@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job History - Mobile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px 16px 80px 16px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    body.modal-open,
+    body.filter-open {
+      overflow: hidden;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333333;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .filter-btn:hover {
+      opacity: 0.8;
+    }
+
+    /* Filter Popover */
+    .filter-popover {
+      position: fixed;
+      top: 70px;
+      right: 16px;
+      width: 220px;
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      display: none;
+    }
+
+    .filter-popover.active {
+      display: block;
+      animation: slideIn 0.2s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .filter-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .filter-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: #2196f3;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .reset-btn:hover {
+      text-decoration: underline;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .filter-group {
+      margin-bottom: 12px;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .filter-input {
+      width: 100%;
+      padding: 8px;
+      border: 2px solid #D2D5DA;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .filter-input:focus {
+      outline: none;
+      border-color: #2196f3;
+    }
+
+    /* Search */
+    .search-container {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 8px 12px 8px 40px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #2196f3;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+    }
+
+    /* Job Cards */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .job-card {
+      background: #f2f2f2;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .card-title {
+      font-weight: bold;
+      color: #333;
+      font-size: 16px;
+    }
+
+    .pdf-btn {
+      background: #e74c3c;
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      position: relative;
+    }
+
+    .pdf-btn:hover {
+      background: #c0392b;
+    }
+
+    .pdf-btn:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      right: 0;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      white-space: nowrap;
+      margin-bottom: 4px;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .card-label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    .card-value {
+      color: #333;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .empty-state {
+      background: #f2f2f2;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #999;
+    }
+
+    /* Pagination */
+    .pagination-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #F1F3F7;
+      padding: 8px 0;
+      z-index: 1;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      border: none;
+      background: white;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: #e3f2fd;
+    }
+
+    .page-btn.active {
+      background: #2196f3;
+      color: white;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-btn {
+      min-width: 70px;
+      border-radius: 16px;
+      padding: 0 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      width: 100%;
+      max-width: 300px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      animation: modalSlide 0.3s ease-out;
+      position: relative;
+    }
+
+    @keyframes modalSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      color: #999;
+    }
+
+    .modal-close:hover {
+      color: #333;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    .form-select,
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #D2D5DA;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: inherit;
+      background: white;
+    }
+
+    .form-select:focus,
+    .form-input:focus {
+      outline: none;
+      border-color: #2196f3;
+    }
+
+    .helper-text {
+      font-size: 11px;
+      color: #999;
+    }
+
+    .date-picker-group {
+      display: none;
+    }
+
+    .date-picker-group.active {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .submit-btn:hover {
+      background: #1565c0;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 3000;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+      animation: toastSlide 0.3s ease-out;
+    }
+
+    @keyframes toastSlide {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .toast.active {
+      display: block;
+    }
+
+    .toast.error {
+      background: #d32f2f;
+    }
+
+    .toast.success {
+      background: #388e3c;
+    }
+
+    /* SVG Icons */
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>History</h1>
+    <button class="filter-btn" id="filterBtn" aria-label="Open filters">
+      <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="filter-popover" id="filterPopover">
+    <div class="filter-header">
+      <span class="filter-title">FILTERS</span>
+      <div class="filter-actions">
+        <button class="reset-btn" id="resetBtn">RESET</button>
+        <button class="close-btn" id="closeFilterBtn" aria-label="Close filters">
+          <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="arrivalDateFilter">Arrival Date</label>
+      <input type="date" id="arrivalDateFilter" class="filter-input">
+    </div>
+    <div class="filter-group">
+      <label class="filter-label" for="deliveryDateFilter">Delivered Date</label>
+      <input type="date" id="deliveryDateFilter" class="filter-input">
+    </div>
+  </div>
+
+  <div class="search-container">
+    <svg class="search-icon icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+    <input type="text" class="search-input" id="searchInput" placeholder="Search services..." aria-label="Search jobs">
+  </div>
+
+  <div class="job-list" id="jobList"></div>
+
+  <div class="pagination-bar">
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="invoiceModal">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+        <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <h2 class="modal-title">Select Invoice Date</h2>
+      <form class="modal-form" id="invoiceForm">
+        <div class="form-group">
+          <label class="form-label" for="invoiceDateSelect">Invoice Date</label>
+          <select class="form-select" id="invoiceDateSelect" required>
+            <option value="">-- Select --</option>
+            <option value="current">Current Date</option>
+            <option value="delivery">Delivery Date</option>
+            <option value="custom">Pick a Date</option>
+          </select>
+          <span class="helper-text">Select a date for the invoice</span>
+        </div>
+        <div class="date-picker-group" id="customDateGroup">
+          <label class="form-label" for="customDateInput">Custom Date</label>
+          <input type="date" class="form-input" id="customDateInput">
+        </div>
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // State
+    const state = {
+      jobHistory: [],
+      filteredData: [],
+      currentPage: 1,
+      itemsPerPage: 10,
+      searchQuery: '',
+      filters: {
+        arrivalDate: '',
+        deliveryDate: ''
+      },
+      selectedJob: null,
+      config: {
+        globalisation: {
+          dateFormat: 'DD-MM-YYYY',
+          numberFormat: {
+            code: 'en-US'
+          }
+        },
+        companyInfo: {
+          currencyCode: 'AED'
+        }
+      }
+    };
+
+    // Sample data for initialization
+    const sampleData = [
+      {
+        "jobCardId": "JC-1001",
+        "vehicleId": "VH-001",
+        "arrivalDate": "2025-01-05",
+        "deliveryDate": "2025-01-07",
+        "totalHours": "04:30",
+        "totalAmount": 820.50
+      },
+      {
+        "jobCardId": "JC-1002",
+        "vehicleId": "VH-001",
+        "arrivalDate": "2025-02-10",
+        "deliveryDate": "2025-02-11",
+        "totalHours": "02:15",
+        "totalAmount": 460.00
+      },
+      {
+        "jobCardId": "JC-1003",
+        "vehicleId": "VH-001",
+        "arrivalDate": "2025-03-01",
+        "deliveryDate": "2025-03-03",
+        "totalHours": "06:45",
+        "totalAmount": 1250.00
+      },
+      {
+        "jobCardId": "JC-1004",
+        "vehicleId": "VH-002",
+        "arrivalDate": "2025-03-15",
+        "deliveryDate": "2025-03-16",
+        "totalHours": "03:30",
+        "totalAmount": 575.20
+      },
+      {
+        "jobCardId": "JC-1005",
+        "vehicleId": "VH-003",
+        "arrivalDate": "2025-04-02",
+        "deliveryDate": "2025-04-04",
+        "totalHours": "05:10",
+        "totalAmount": 980.75
+      },
+      {
+        "jobCardId": "JC-1006",
+        "vehicleId": "VH-003",
+        "arrivalDate": "2025-04-25",
+        "deliveryDate": "2025-04-26",
+        "totalHours": "01:45",
+        "totalAmount": 300.00
+      }
+    ];
+
+    // Utilities
+    function formatDate(dateStr, format = 'DD-MM-YYYY') {
+      if (!dateStr) return '';
+      const [year, month, day] = dateStr.split('-');
+      if (format === 'DD-MM-YYYY') {
+        return `${day}-${month}-${year}`;
+      }
+      return dateStr;
+    }
+
+    function formatCurrency(amount, currencyCode = 'AED') {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: currencyCode
+      }).format(amount).replace(currencyCode, currencyCode + ' ');
+    }
+
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+      setTimeout(() => {
+        toast.className = 'toast';
+      }, 3000);
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const stored = localStorage.getItem('jobHistory');
+        if (stored) {
+          state.jobHistory = JSON.parse(stored);
+          console.log('Loaded job history from localStorage:', state.jobHistory.length, 'records');
+        } else {
+          // Initialize with sample data if no data exists
+          state.jobHistory = sampleData;
+          localStorage.setItem('jobHistory', JSON.stringify(sampleData));
+          console.log('Initialized localStorage with sample data');
+        }
+      } catch (error) {
+        console.error('Error loading from localStorage:', error);
+        showToast('Error loading data', 'error');
+        state.jobHistory = sampleData;
+      }
+    }
+
+    function applyFilters() {
+      const { searchQuery, filters } = state;
+      let filtered = [...state.jobHistory];
+
+      // Apply search
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        filtered = filtered.filter(job => {
+          const searchText = [
+            job.jobCardId,
+            formatDate(job.arrivalDate),
+            formatDate(job.deliveryDate),
+            job.totalHours,
+            formatCurrency(job.totalAmount)
+          ].join(' ').toLowerCase();
+          return searchText.includes(query);
+        });
+      }
+
+      // Apply date filters
+      if (filters.arrivalDate) {
+        filtered = filtered.filter(job => job.arrivalDate === filters.arrivalDate);
+      }
+      if (filters.deliveryDate) {
+        filtered = filtered.filter(job => job.deliveryDate === filters.deliveryDate);
+      }
+
+      state.filteredData = filtered;
+      state.currentPage = 1;
+      console.log('Filters applied. Results:', filtered.length);
+      render();
+    }
+
+    function renderJobCards() {
+      const jobList = document.getElementById('jobList');
+      const { filteredData, currentPage, itemsPerPage } = state;
+
+      if (filteredData.length === 0) {
+        jobList.innerHTML = '<div class="empty-state">No history available</div>';
+        return;
+      }
+
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      const pageData = filteredData.slice(start, end);
+
+      jobList.innerHTML = pageData.map(job => `
+        <div class="job-card">
+          <div class="card-header">
+            <div class="card-title">Job History</div>
+            <button class="pdf-btn" data-job="${job.jobCardId}" data-delivery="${job.deliveryDate}" data-tooltip="Generate Invoice PDF">
+              <svg class="icon-sm" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"></path>
+              </svg>
+              PDF
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="card-row">
+              <span class="card-label">Arrival Date:</span>
+              <span class="card-value">${formatDate(job.arrivalDate, state.config.globalisation.dateFormat)}</span>
+            </div>
+            <div class="card-row">
+              <span class="card-label">Delivery Date:</span>
+              <span class="card-value">${formatDate(job.deliveryDate, state.config.globalisation.dateFormat)}</span>
+            </div>
+            <div class="card-row">
+              <span class="card-label">Total Hours:</span>
+              <span class="card-value">${job.totalHours}</span>
+            </div>
+            <div class="card-row">
+              <span class="card-label">Total Amount:</span>
+              <span class="card-value">${formatCurrency(job.totalAmount, state.config.companyInfo.currencyCode)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Add event listeners to PDF buttons
+      document.querySelectorAll('.pdf-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const jobId = btn.dataset.job;
+          const deliveryDate = btn.dataset.delivery;
+          openInvoiceModal(jobId, deliveryDate);
+        });
+      });
+    }
+
+    function renderPagination() {
+      const pagination = document.getElementById('pagination');
+      const { filteredData, currentPage, itemsPerPage } = state;
+      const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+
+      if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+      }
+
+      let html = `
+        <button class="page-btn nav-btn" id="prevBtn" ${currentPage === 1 ? 'disabled' : ''}>
+          Previous
+        </button>
+      `;
+
+      // Show max 5 page buttons
+      const maxButtons = 5;
+      let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+      let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+
+      if (endPage - startPage < maxButtons - 1) {
+        startPage = Math.max(1, endPage - maxButtons + 1);
+      }
+
+      for (let i = startPage; i <= endPage; i++) {
+        html += `
+          <button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">
+            ${i}
+          </button>
+        `;
+      }
+
+      html += `
+        <button class="page-btn nav-btn" id="nextBtn" ${currentPage === totalPages ? 'disabled' : ''}>
+          Next
+        </button>
+      `;
+
+      pagination.innerHTML = html;
+
+      // Add event listeners
+      document.getElementById('prevBtn')?.addEventListener('click', () => {
+        if (state.currentPage > 1) {
+          state.currentPage--;
+          console.log('Previous page:', state.currentPage);
+          render();
+        }
+      });
+
+      document.getElementById('nextBtn')?.addEventListener('click', () => {
+        if (state.currentPage < totalPages) {
+          state.currentPage++;
+          console.log('Next page:', state.currentPage);
+          render();
+        }
+      });
+
+      document.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentPage = parseInt(btn.dataset.page);
+          console.log('Jump to page:', state.currentPage);
+          render();
+        });
+      });
+    }
+
+    function render() {
+      renderJobCards();
+      renderPagination();
+    }
+
+    // Filter functionality
+    function toggleFilter() {
+      const popover = document.getElementById('filterPopover');
+      const isActive = popover.classList.contains('active');
+      
+      if (isActive) {
+        popover.classList.remove('active');
+        document.body.classList.remove('filter-open');
+      } else {
+        popover.classList.add('active');
+        document.body.classList.add('filter-open');
+        console.log('Opened filter popover');
+      }
+    }
+
+    function closeFilter() {
+      document.getElementById('filterPopover').classList.remove('active');
+      document.body.classList.remove('filter-open');
+    }
+
+    function resetFilters() {
+      state.filters = {
+        arrivalDate: '',
+        deliveryDate: ''
+      };
+      document.getElementById('arrivalDateFilter').value = '';
+      document.getElementById('deliveryDateFilter').value = '';
+      console.log('Reset filters');
+      applyFilters();
+    }
+
+    // Modal functionality
+    function openInvoiceModal(jobCardId, deliveryDate) {
+      state.selectedJob = { jobCardId, deliveryDate };
+      document.getElementById('modalBackdrop').classList.add('active');
+      document.body.classList.add('modal-open');
+      document.getElementById('invoiceDateSelect').value = '';
+      document.getElementById('customDateGroup').classList.remove('active');
+      document.getElementById('customDateInput').value = '';
+      console.log('Opened invoice modal for job:', jobCardId);
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('active');
+      document.body.classList.remove('modal-open');
+      state.selectedJob = null;
+    }
+
+    function navigateToInvoice(invoiceDate) {
+      const { jobCardId } = state.selectedJob;
+      const url = `/app/management/vehicle/jobcard/invoice/${jobCardId}`;
+      console.log('Navigating to invoice:', url, { invoiceDate, jobOrderId: jobCardId });
+      
+      // Simulate navigation with query params
+      const params = new URLSearchParams({
+        invoiceDate: formatDate(invoiceDate, state.config.globalisation.dateFormat),
+        jobOrderId: jobCardId
+      });
+      
+      showToast('Navigating to invoice...', 'success');
+      
+      // In real app, use: window.location.href = `${url}?${params}`;
+      // Or: history.pushState({ invoiceDate, jobOrderId: jobCardId }, '', `${url}?${params}`);
+      console.log('Full URL:', `${url}?${params}`);
+      
+      setTimeout(() => {
+        closeModal();
+        showToast('Invoice navigation simulated (check console)', 'info');
+      }, 1000);
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Mobile Job History initialized');
+      
+      // Load data
+      loadFromLocalStorage();
+      applyFilters();
+
+      // Search
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        console.log('Search query:', state.searchQuery);
+        applyFilters();
+      });
+
+      // Filter button
+      document.getElementById('filterBtn').addEventListener('click', toggleFilter);
+      document.getElementById('closeFilterBtn').addEventListener('click', closeFilter);
+      document.getElementById('resetBtn').addEventListener('click', resetFilters);
+
+      // Filter inputs
+      document.getElementById('arrivalDateFilter').addEventListener('change', (e) => {
+        state.filters.arrivalDate = e.target.value;
+        console.log('Arrival date filter:', state.filters.arrivalDate);
+        applyFilters();
+      });
+
+      document.getElementById('deliveryDateFilter').addEventListener('change', (e) => {
+        state.filters.deliveryDate = e.target.value;
+        console.log('Delivery date filter:', state.filters.deliveryDate);
+        applyFilters();
+      });
+
+      // Modal
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) {
+          closeModal();
+        }
+      });
+
+      // Invoice date select
+      document.getElementById('invoiceDateSelect').addEventListener('change', (e) => {
+        const customGroup = document.getElementById('customDateGroup');
+        if (e.target.value === 'custom') {
+          customGroup.classList.add('active');
+          console.log('Custom date picker shown');
+        } else {
+          customGroup.classList.remove('active');
+        }
+      });
+
+      // Invoice form submit
+      document.getElementById('invoiceForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const selectValue = document.getElementById('invoiceDateSelect').value;
+        
+        if (!selectValue) {
+          showToast('Please select an invoice date option', 'error');
+          return;
+        }
+
+        let invoiceDate = '';
+        
+        if (selectValue === 'current') {
+          const today = new Date();
+          invoiceDate = today.toISOString().split('T')[0];
+          console.log('Selected current date:', invoiceDate);
+        } else if (selectValue === 'delivery') {
+          invoiceDate = state.selectedJob.deliveryDate;
+          console.log('Selected delivery date:', invoiceDate);
+        } else if (selectValue === 'custom') {
+          invoiceDate = document.getElementById('customDateInput').value;
+          if (!invoiceDate) {
+            showToast('Please pick a custom date', 'error');
+            return;
+          }
+          console.log('Selected custom date:', invoiceDate);
+        }
+
+        navigateToInvoice(invoiceDate);
+      });
+
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (document.getElementById('modalBackdrop').classList.contains('active')) {
+            closeModal();
+          } else if (document.getElementById('filterPopover').classList.contains('active')) {
+            closeFilter();
+          }
+        }
+      });
+
+      // Close filter when clicking outside
+      document.addEventListener('click', (e) => {
+        const filterPopover = document.getElementById('filterPopover');
+        const filterBtn = document.getElementById('filterBtn');
+        
+        if (filterPopover.classList.contains('active') && 
+            !filterPopover.contains(e.target) && 
+            !filterBtn.contains(e.target)) {
+          closeFilter();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

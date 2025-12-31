@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="x" type="number">s
+<select id="op">
+<option value="+">+</option>
+<option value="-">-</option>
+</select>
+<input id="y" type="number">
+<button id="cal">Calculate</button>
+<p id="res"></p>
+
+<script>
+cal.onclick = function() {
+    if(op.value == "+") res.innerHTML = parseFloat(x.value) + parseFloat(y.value);
+    else res.innerHTML = parseFloat(x.value) - parseFloat(y.value);
+}
+</script>
+
+</body>
+</html>
