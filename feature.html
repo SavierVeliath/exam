@@ -15,7 +15,7 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       min-height: 100vh;
-      padding: 20px 16px 80px 16px;
+      padding: 20px 16px 100px 16px;
       max-width: 800px;
       margin: 0 auto;
     }
@@ -185,11 +185,35 @@
       color: #999;
     }
 
+    /* Results Info */
+    .results-info {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .results-count {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .page-info {
+      color: #666;
+      font-size: 12px;
+    }
+
     /* Job Cards */
     .job-list {
       display: flex;
       flex-direction: column;
       gap: 16px;
+      margin-bottom: 20px;
     }
 
     .job-card {
@@ -197,6 +221,11 @@
       border-radius: 8px;
       padding: 15px;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .job-card:active {
+      transform: scale(0.98);
     }
 
     .card-header {
@@ -226,24 +255,36 @@
       gap: 4px;
       font-size: 12px;
       position: relative;
+      transition: background 0.2s;
     }
 
     .pdf-btn:hover {
       background: #c0392b;
     }
 
-    .pdf-btn:hover::after {
+    .pdf-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pdf-btn::after {
       content: attr(data-tooltip);
       position: absolute;
-      bottom: 100%;
+      bottom: 110%;
       right: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.85);
       color: white;
-      padding: 4px 8px;
+      padding: 5px 10px;
       border-radius: 4px;
       font-size: 11px;
       white-space: nowrap;
-      margin-bottom: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 10;
+    }
+
+    .pdf-btn:hover::after {
+      opacity: 1;
     }
 
     .card-body {
@@ -270,16 +311,24 @@
     }
 
     .empty-state {
-      background: #f2f2f2;
+      background: rgba(255, 255, 255, 0.9);
       border-radius: 8px;
-      padding: 15px;
+      padding: 40px 20px;
       text-align: center;
       height: 200px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       font-size: 18px;
       color: #999;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      opacity: 0.5;
     }
 
     /* Pagination */
@@ -289,24 +338,28 @@
       left: 0;
       right: 0;
       background: #F1F3F7;
-      padding: 8px 0;
-      z-index: 1;
-      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+      padding: 12px 0;
+      z-index: 100;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .pagination-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
     .pagination {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 0 16px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .page-btn {
-      min-width: 32px;
-      height: 32px;
+      min-width: 36px;
+      height: 36px;
       border: none;
       background: white;
       border-radius: 50%;
@@ -316,27 +369,50 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 8px;
+      padding: 0 10px;
+      transition: all 0.2s;
+      color: #333;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
     .page-btn:hover:not(:disabled) {
       background: #e3f2fd;
+      transform: translateY(-2px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .page-btn:active:not(:disabled) {
+      transform: translateY(0);
     }
 
     .page-btn.active {
       background: #2196f3;
       color: white;
+      box-shadow: 0 2px 8px rgba(33, 150, 243, 0.4);
     }
 
     .page-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.3;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
     .nav-btn {
-      min-width: 70px;
-      border-radius: 16px;
-      padding: 0 12px;
+      min-width: 80px;
+      border-radius: 18px;
+      padding: 0 16px;
+      font-size: 13px;
+    }
+
+    .ellipsis {
+      min-width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-weight: bold;
+      cursor: default;
     }
 
     /* Modal */
@@ -346,7 +422,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.6);
       z-index: 2000;
       display: none;
       align-items: center;
@@ -370,23 +446,25 @@
 
     .modal {
       background: white;
-      border-radius: 8px;
+      border-radius: 12px;
       padding: 24px;
       width: 100%;
-      max-width: 300px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      max-width: 320px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
       animation: modalSlide 0.3s ease-out;
       position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     @keyframes modalSlide {
       from {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: scale(0.9) translateY(-20px);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: scale(1) translateY(0);
       }
     }
 
@@ -401,6 +479,7 @@
       display: flex;
       align-items: center;
       color: #999;
+      transition: color 0.2s;
     }
 
     .modal-close:hover {
@@ -408,82 +487,102 @@
     }
 
     .modal-title {
-      font-size: 18px;
-      font-weight: 500;
+      font-size: 20px;
+      font-weight: 600;
       color: #333;
       margin-bottom: 20px;
+      padding-right: 30px;
     }
 
     .modal-form {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .form-label {
       font-size: 13px;
       color: #555;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .form-select,
     .form-input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border: 2px solid #D2D5DA;
-      border-radius: 4px;
-      font-size: 14px;
+      border-radius: 6px;
+      font-size: 15px;
       font-family: inherit;
       background: white;
+      transition: border-color 0.2s;
     }
 
     .form-select:focus,
     .form-input:focus {
       outline: none;
       border-color: #2196f3;
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
     }
 
     .helper-text {
-      font-size: 11px;
+      font-size: 12px;
       color: #999;
+      margin-top: -4px;
     }
 
     .date-picker-group {
       display: none;
+      animation: slideDown 0.2s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        max-height: 0;
+      }
+      to {
+        opacity: 1;
+        max-height: 200px;
+      }
     }
 
     .date-picker-group.active {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .submit-btn {
       width: 100%;
-      padding: 12px;
+      padding: 14px;
       background: #1976d2;
       color: white;
       border: none;
-      border-radius: 4px;
-      font-size: 14px;
+      border-radius: 6px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
+      transition: all 0.2s;
+      margin-top: 8px;
     }
 
     .submit-btn:hover {
       background: #1565c0;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
     }
 
     .submit-btn:active {
-      transform: scale(0.98);
+      transform: translateY(0);
     }
 
     /* Toast */
@@ -492,16 +591,17 @@
       top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: #333;
+      background: #323232;
       color: white;
-      padding: 12px 20px;
-      border-radius: 4px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      padding: 14px 24px;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
       z-index: 3000;
       display: none;
       max-width: 90%;
       text-align: center;
       animation: toastSlide 0.3s ease-out;
+      font-size: 14px;
     }
 
     @keyframes toastSlide {
@@ -527,6 +627,10 @@
       background: #388e3c;
     }
 
+    .toast.info {
+      background: #1976d2;
+    }
+
     /* SVG Icons */
     .icon {
       width: 20px;
@@ -536,6 +640,33 @@
     .icon-sm {
       width: 16px;
       height: 16px;
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: white;
+      font-size: 16px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 400px) {
+      .pagination {
+        gap: 4px;
+      }
+
+      .page-btn {
+        min-width: 32px;
+        height: 32px;
+        font-size: 13px;
+      }
+
+      .nav-btn {
+        min-width: 70px;
+        font-size: 12px;
+        padding: 0 12px;
+      }
     }
   </style>
 </head>
@@ -578,10 +709,19 @@
     <input type="text" class="search-input" id="searchInput" placeholder="Search services..." aria-label="Search jobs">
   </div>
 
-  <div class="job-list" id="jobList"></div>
+  <div class="results-info" id="resultsInfo" style="display: none;">
+    <span class="results-count" id="resultsCount"></span>
+    <span class="page-info" id="pageInfo"></span>
+  </div>
+
+  <div class="job-list" id="jobList">
+    <div class="loading">Loading job history...</div>
+  </div>
 
   <div class="pagination-bar">
-    <div class="pagination" id="pagination"></div>
+    <div class="pagination-container">
+      <div class="pagination" id="pagination"></div>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
@@ -615,12 +755,12 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // State
+    // State Management
     const state = {
       jobHistory: [],
       filteredData: [],
       currentPage: 1,
-      itemsPerPage: 10,
+      itemsPerPage: 5, // Changed to 5 for better pagination demo
       searchQuery: '',
       filters: {
         arrivalDate: '',
@@ -640,7 +780,7 @@
       }
     };
 
-    // Sample data for initialization
+    // Extended sample data for better pagination demonstration
     const sampleData = [
       {
         "jobCardId": "JC-1001",
@@ -689,10 +829,82 @@
         "deliveryDate": "2025-04-26",
         "totalHours": "01:45",
         "totalAmount": 300.00
+      },
+      {
+        "jobCardId": "JC-1007",
+        "vehicleId": "VH-001",
+        "arrivalDate": "2025-05-12",
+        "deliveryDate": "2025-05-14",
+        "totalHours": "08:20",
+        "totalAmount": 1540.00
+      },
+      {
+        "jobCardId": "JC-1008",
+        "vehicleId": "VH-002",
+        "arrivalDate": "2025-06-03",
+        "deliveryDate": "2025-06-04",
+        "totalHours": "02:50",
+        "totalAmount": 625.30
+      },
+      {
+        "jobCardId": "JC-1009",
+        "vehicleId": "VH-003",
+        "arrivalDate": "2025-06-18",
+        "deliveryDate": "2025-06-20",
+        "totalHours": "07:15",
+        "totalAmount": 1380.00
+      },
+      {
+        "jobCardId": "JC-1010",
+        "vehicleId": "VH-001",
+        "arrivalDate": "2025-07-08",
+        "deliveryDate": "2025-07-09",
+        "totalHours": "03:40",
+        "totalAmount": 720.50
+      },
+      {
+        "jobCardId": "JC-1011",
+        "vehicleId": "VH-002",
+        "arrivalDate": "2025-08-15",
+        "deliveryDate": "2025-08-17",
+        "totalHours": "05:55",
+        "totalAmount": 1150.00
+      },
+      {
+        "jobCardId": "JC-1012",
+        "vehicleId": "VH-003",
+        "arrivalDate": "2025-09-22",
+        "deliveryDate": "2025-09-23",
+        "totalHours": "02:30",
+        "totalAmount": 480.00
+      },
+      {
+        "jobCardId": "JC-1013",
+        "vehicleId": "VH-001",
+        "arrivalDate": "2025-10-10",
+        "deliveryDate": "2025-10-12",
+        "totalHours": "06:00",
+        "totalAmount": 1100.00
+      },
+      {
+        "jobCardId": "JC-1014",
+        "vehicleId": "VH-002",
+        "arrivalDate": "2025-11-05",
+        "deliveryDate": "2025-11-06",
+        "totalHours": "04:15",
+        "totalAmount": 850.00
+      },
+      {
+        "jobCardId": "JC-1015",
+        "vehicleId": "VH-003",
+        "arrivalDate": "2025-12-20",
+        "deliveryDate": "2025-12-22",
+        "totalHours": "09:30",
+        "totalAmount": 1780.00
       }
     ];
 
-    // Utilities
+    // Utility Functions
     function formatDate(dateStr, format = 'DD-MM-YYYY') {
       if (!dateStr) return '';
       const [year, month, day] = dateStr.split('-');
@@ -703,16 +915,20 @@
     }
 
     function formatCurrency(amount, currencyCode = 'AED') {
-      return new Intl.NumberFormat('en-US', {
+      const formatted = new Intl.NumberFormat('en-US', {
         style: 'currency',
-        currency: currencyCode
-      }).format(amount).replace(currencyCode, currencyCode + ' ');
+        currency: currencyCode,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(amount);
+      return formatted.replace(currencyCode, currencyCode + ' ');
     }
 
     function showToast(message, type = 'info') {
       const toast = document.getElementById('toast');
       toast.textContent = message;
       toast.className = `toast active ${type}`;
+      console.log(`Toast [${type}]: ${message}`);
       setTimeout(() => {
         toast.className = 'toast';
       }, 3000);
@@ -723,15 +939,14 @@
         const stored = localStorage.getItem('jobHistory');
         if (stored) {
           state.jobHistory = JSON.parse(stored);
-          console.log('Loaded job history from localStorage:', state.jobHistory.length, 'records');
+          console.log('✓ Loaded job history from localStorage:', state.jobHistory.length, 'records');
         } else {
-          // Initialize with sample data if no data exists
           state.jobHistory = sampleData;
           localStorage.setItem('jobHistory', JSON.stringify(sampleData));
-          console.log('Initialized localStorage with sample data');
+          console.log('✓ Initialized localStorage with', sampleData.length, 'sample records');
         }
       } catch (error) {
-        console.error('Error loading from localStorage:', error);
+        console.error('✗ Error loading from localStorage:', error);
         showToast('Error loading data', 'error');
         state.jobHistory = sampleData;
       }
@@ -740,6 +955,9 @@
     function applyFilters() {
       const { searchQuery, filters } = state;
       let filtered = [...state.jobHistory];
+
+      console.log('--- Applying Filters ---');
+      console.log('Total records:', filtered.length);
 
       // Apply search
       if (searchQuery) {
@@ -754,19 +972,23 @@
           ].join(' ').toLowerCase();
           return searchText.includes(query);
         });
+        console.log('After search filter:', filtered.length);
       }
 
       // Apply date filters
       if (filters.arrivalDate) {
         filtered = filtered.filter(job => job.arrivalDate === filters.arrivalDate);
+        console.log('After arrival date filter:', filtered.length);
       }
       if (filters.deliveryDate) {
         filtered = filtered.filter(job => job.deliveryDate === filters.deliveryDate);
+        console.log('After delivery date filter:', filtered.length);
       }
 
       state.filteredData = filtered;
       state.currentPage = 1;
-      console.log('Filters applied. Results:', filtered.length);
+      console.log('Final filtered results:', filtered.length);
+      console.log('------------------------');
       render();
     }
 
@@ -775,7 +997,15 @@
       const { filteredData, currentPage, itemsPerPage } = state;
 
       if (filteredData.length === 0) {
-        jobList.innerHTML = '<div class="empty-state">No history available</div>';
+        jobList.innerHTML = `
+          <div class="empty-state">
+            <svg class="empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <div>No history available</div>
+          </div>
+        `;
+        updateResultsInfo();
         return;
       }
 
@@ -783,10 +1013,12 @@
       const end = start + itemsPerPage;
       const pageData = filteredData.slice(start, end);
 
+      console.log(`Rendering page ${currentPage}: records ${start + 1}-${Math.min(end, filteredData.length)} of ${filteredData.length}`);
+
       jobList.innerHTML = pageData.map(job => `
         <div class="job-card">
           <div class="card-header">
-            <div class="card-title">Job History</div>
+            <div class="card-title">${job.jobCardId}</div>
             <button class="pdf-btn" data-job="${job.jobCardId}" data-delivery="${job.deliveryDate}" data-tooltip="Generate Invoice PDF">
               <svg class="icon-sm" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"></path>
@@ -818,11 +1050,35 @@
       // Add event listeners to PDF buttons
       document.querySelectorAll('.pdf-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
+          e.preventDefault();
           const jobId = btn.dataset.job;
           const deliveryDate = btn.dataset.delivery;
           openInvoiceModal(jobId, deliveryDate);
         });
       });
+
+      updateResultsInfo();
+    }
+
+    function updateResultsInfo() {
+      const resultsInfo = document.getElementById('resultsInfo');
+      const resultsCount = document.getElementById('resultsCount');
+      const pageInfo = document.getElementById('pageInfo');
+      const { filteredData, currentPage, itemsPerPage } = state;
+
+      if (filteredData.length === 0) {
+        resultsInfo.style.display = 'none';
+        return;
+      }
+
+      resultsInfo.style.display = 'flex';
+      
+      const start = (currentPage - 1) * itemsPerPage + 1;
+      const end = Math.min(currentPage * itemsPerPage, filteredData.length);
+      const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+
+      resultsCount.textContent = `${filteredData.length} result${filteredData.length !== 1 ? 's' : ''}`;
+      pageInfo.textContent = `Page ${currentPage} of ${totalPages} • Showing ${start}-${end}`;
     }
 
     function renderPagination() {
@@ -835,31 +1091,62 @@
         return;
       }
 
+      console.log(`Rendering pagination: Page ${currentPage} of ${totalPages}`);
+
       let html = `
-        <button class="page-btn nav-btn" id="prevBtn" ${currentPage === 1 ? 'disabled' : ''}>
+        <button class="page-btn nav-btn" id="prevBtn" ${currentPage === 1 ? 'disabled' : ''} aria-label="Previous page">
           Previous
         </button>
       `;
 
-      // Show max 5 page buttons
+      // Smart pagination algorithm
       const maxButtons = 5;
-      let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
-      let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+      let startPage = 1;
+      let endPage = totalPages;
 
-      if (endPage - startPage < maxButtons - 1) {
-        startPage = Math.max(1, endPage - maxButtons + 1);
+      if (totalPages > maxButtons) {
+        const halfButtons = Math.floor(maxButtons / 2);
+        
+        if (currentPage <= halfButtons + 1) {
+          // Near the start
+          endPage = maxButtons;
+        } else if (currentPage >= totalPages - halfButtons) {
+          // Near the end
+          startPage = totalPages - maxButtons + 1;
+        } else {
+          // In the middle
+          startPage = currentPage - halfButtons;
+          endPage = currentPage + halfButtons;
+        }
       }
 
+      // First page + ellipsis
+      if (startPage > 1) {
+        html += `<button class="page-btn" data-page="1">1</button>`;
+        if (startPage > 2) {
+          html += `<span class="ellipsis">...</span>`;
+        }
+      }
+
+      // Page buttons
       for (let i = startPage; i <= endPage; i++) {
         html += `
-          <button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">
+          <button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}" aria-label="Page ${i}" ${i === currentPage ? 'aria-current="page"' : ''}>
             ${i}
           </button>
         `;
       }
 
+      // Ellipsis + last page
+      if (endPage < totalPages) {
+        if (endPage < totalPages - 1) {
+          html += `<span class="ellipsis">...</span>`;
+        }
+        html += `<button class="page-btn" data-page="${totalPages}">${totalPages}</button>`;
+      }
+
       html += `
-        <button class="page-btn nav-btn" id="nextBtn" ${currentPage === totalPages ? 'disabled' : ''}>
+        <button class="page-btn nav-btn" id="nextBtn" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Next page">
           Next
         </button>
       `;
@@ -867,29 +1154,44 @@
       pagination.innerHTML = html;
 
       // Add event listeners
-      document.getElementById('prevBtn')?.addEventListener('click', () => {
-        if (state.currentPage > 1) {
-          state.currentPage--;
-          console.log('Previous page:', state.currentPage);
-          render();
-        }
-      });
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
 
-      document.getElementById('nextBtn')?.addEventListener('click', () => {
-        if (state.currentPage < totalPages) {
-          state.currentPage++;
-          console.log('Next page:', state.currentPage);
-          render();
-        }
-      });
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (state.currentPage > 1) {
+            state.currentPage--;
+            console.log('◀ Previous page:', state.currentPage);
+            render();
+            scrollToTop();
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (state.currentPage < totalPages) {
+            state.currentPage++;
+            console.log('▶ Next page:', state.currentPage);
+            render();
+            scrollToTop();
+          }
+        });
+      }
 
       document.querySelectorAll('.page-btn[data-page]').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.currentPage = parseInt(btn.dataset.page);
-          console.log('Jump to page:', state.currentPage);
+          const page = parseInt(btn.dataset.page);
+          state.currentPage = page;
+          console.log('→ Jump to page:', page);
           render();
+          scrollToTop();
         });
       });
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function render() {
@@ -897,24 +1199,24 @@
       renderPagination();
     }
 
-    // Filter functionality
+    // Filter Functionality
     function toggleFilter() {
       const popover = document.getElementById('filterPopover');
       const isActive = popover.classList.contains('active');
       
       if (isActive) {
-        popover.classList.remove('active');
-        document.body.classList.remove('filter-open');
+        closeFilter();
       } else {
         popover.classList.add('active');
         document.body.classList.add('filter-open');
-        console.log('Opened filter popover');
+        console.log('✓ Opened filter popover');
       }
     }
 
     function closeFilter() {
       document.getElementById('filterPopover').classList.remove('active');
       document.body.classList.remove('filter-open');
+      console.log('✓ Closed filter popover');
     }
 
     function resetFilters() {
@@ -924,11 +1226,12 @@
       };
       document.getElementById('arrivalDateFilter').value = '';
       document.getElementById('deliveryDateFilter').value = '';
-      console.log('Reset filters');
+      console.log('✓ Reset all filters');
+      showToast('Filters reset', 'info');
       applyFilters();
     }
 
-    // Modal functionality
+    // Modal Functionality
     function openInvoiceModal(jobCardId, deliveryDate) {
       state.selectedJob = { jobCardId, deliveryDate };
       document.getElementById('modalBackdrop').classList.add('active');
@@ -936,51 +1239,63 @@
       document.getElementById('invoiceDateSelect').value = '';
       document.getElementById('customDateGroup').classList.remove('active');
       document.getElementById('customDateInput').value = '';
-      console.log('Opened invoice modal for job:', jobCardId);
+      console.log('✓ Opened invoice modal for job:', jobCardId, '| Delivery:', deliveryDate);
     }
 
     function closeModal() {
       document.getElementById('modalBackdrop').classList.remove('active');
       document.body.classList.remove('modal-open');
       state.selectedJob = null;
+      console.log('✓ Closed invoice modal');
     }
 
     function navigateToInvoice(invoiceDate) {
       const { jobCardId } = state.selectedJob;
+      const formattedDate = formatDate(invoiceDate, state.config.globalisation.dateFormat);
       const url = `/app/management/vehicle/jobcard/invoice/${jobCardId}`;
-      console.log('Navigating to invoice:', url, { invoiceDate, jobOrderId: jobCardId });
-      
-      // Simulate navigation with query params
       const params = new URLSearchParams({
-        invoiceDate: formatDate(invoiceDate, state.config.globalisation.dateFormat),
+        invoiceDate: formattedDate,
         jobOrderId: jobCardId
       });
       
-      showToast('Navigating to invoice...', 'success');
+      console.log('=============================');
+      console.log('INVOICE NAVIGATION');
+      console.log('=============================');
+      console.log('Job Card ID:', jobCardId);
+      console.log('Invoice Date:', formattedDate);
+      console.log('Full URL:', `${url}?${params.toString()}`);
+      console.log('=============================');
       
-      // In real app, use: window.location.href = `${url}?${params}`;
-      // Or: history.pushState({ invoiceDate, jobOrderId: jobCardId }, '', `${url}?${params}`);
-      console.log('Full URL:', `${url}?${params}`);
+      showToast('Generating invoice...', 'success');
       
+      // Simulate navigation
       setTimeout(() => {
         closeModal();
-        showToast('Invoice navigation simulated (check console)', 'info');
+        showToast(`Invoice for ${jobCardId} prepared! (Check console for details)`, 'info');
       }, 1000);
     }
 
     // Event Listeners
     document.addEventListener('DOMContentLoaded', () => {
-      console.log('Mobile Job History initialized');
+      console.log('');
+      console.log('╔════════════════════════════════════════╗');
+      console.log('║   Mobile Job History - Initialized    ║');
+      console.log('╚════════════════════════════════════════╝');
+      console.log('');
       
       // Load data
       loadFromLocalStorage();
       applyFilters();
 
       // Search
+      let searchTimeout;
       document.getElementById('searchInput').addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        console.log('Search query:', state.searchQuery);
-        applyFilters();
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          state.searchQuery = e.target.value;
+          console.log('🔍 Search query:', state.searchQuery || '(empty)');
+          applyFilters();
+        }, 300); // Debounce for better performance
       });
 
       // Filter button
@@ -991,13 +1306,13 @@
       // Filter inputs
       document.getElementById('arrivalDateFilter').addEventListener('change', (e) => {
         state.filters.arrivalDate = e.target.value;
-        console.log('Arrival date filter:', state.filters.arrivalDate);
+        console.log('📅 Arrival date filter:', state.filters.arrivalDate || '(cleared)');
         applyFilters();
       });
 
       document.getElementById('deliveryDateFilter').addEventListener('change', (e) => {
         state.filters.deliveryDate = e.target.value;
-        console.log('Delivery date filter:', state.filters.deliveryDate);
+        console.log('📅 Delivery date filter:', state.filters.deliveryDate || '(cleared)');
         applyFilters();
       });
 
@@ -1014,7 +1329,7 @@
         const customGroup = document.getElementById('customDateGroup');
         if (e.target.value === 'custom') {
           customGroup.classList.add('active');
-          console.log('Custom date picker shown');
+          console.log('✓ Custom date picker activated');
         } else {
           customGroup.classList.remove('active');
         }
@@ -1036,17 +1351,17 @@
         if (selectValue === 'current') {
           const today = new Date();
           invoiceDate = today.toISOString().split('T')[0];
-          console.log('Selected current date:', invoiceDate);
+          console.log('📅 Selected: Current date -', invoiceDate);
         } else if (selectValue === 'delivery') {
           invoiceDate = state.selectedJob.deliveryDate;
-          console.log('Selected delivery date:', invoiceDate);
+          console.log('📅 Selected: Delivery date -', invoiceDate);
         } else if (selectValue === 'custom') {
           invoiceDate = document.getElementById('customDateInput').value;
           if (!invoiceDate) {
             showToast('Please pick a custom date', 'error');
             return;
           }
-          console.log('Selected custom date:', invoiceDate);
+          console.log('📅 Selected: Custom date -', invoiceDate);
         }
 
         navigateToInvoice(invoiceDate);
@@ -1074,6 +1389,10 @@
           closeFilter();
         }
       });
+
+      console.log('✓ All event listeners registered');
+      console.log('✓ Ready for user interaction');
+      console.log('');
     });
   </script>
 </body>
